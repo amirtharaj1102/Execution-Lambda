@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CodeRank execution lambdas (local)
+Resources:
+  ExecJavascript:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: coderank-exec-js
+      Runtime: nodejs20.x
+      Handler: handler.handler
+      CodeUri: ExecJavascript
+      Timeout: 10
+      MemorySize: 256
+    Metadata:
+      SamResourceId: ExecJavascript
+  ExecPython:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: coderank-exec-python
+      Runtime: python3.12
+      Handler: handler.handler
+      CodeUri: ExecPython
+      Timeout: 10
+      MemorySize: 256
+    Metadata:
+      SamResourceId: ExecPython
+  ExecJava:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: coderank-exec-java
+      PackageType: Image
+      Timeout: 15
+      MemorySize: 512
+      ImageUri: execjava:latest
+    Metadata:
+      DockerContext: C:\Work\AirTribe\capstone project\Execution-Lambda\java
+      DockerTag: latest
+      Dockerfile: Dockerfile
+      SamResourceId: ExecJava
